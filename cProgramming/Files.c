@@ -8,7 +8,6 @@ int main(){
     // printf("%s",ch);
     // fscanf(fpntr,"%s",&ch);
     // printf("%s",ch);
-    // fclose(fpntr);
     // fprintf(fpntr,"%s","Good");
     // fputs("Morning",fpntr);
     printf("%c",fgetc(fpntr));
@@ -33,6 +32,7 @@ int main(){
     printf("%c",fgetc(fpntr));
     printf("%c",fgetc(fpntr));
     printf("%c",fgetc(fpntr));
+    fclose(fpntr);
 
 
     return 0;
