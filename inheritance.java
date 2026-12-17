@@ -19,7 +19,7 @@ class executing extends testing{
         return b;
     }
     public int calc(){
-        int c = a*a;
+        int c = a*b;
         return c;
     }
 

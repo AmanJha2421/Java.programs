@@ -30,8 +30,8 @@ class derived2 extends derived{
 public class constructors_in_inheritance {
     public static void main(String[] args) {
         // base b = new base();
-        // derived d = new derived(0,6);
-        // derived2 c = new derived2(0,6,7);
+        // derived d = new derived(7,0);
+        // derived2 c = new derived2(1,2,3);
         
         
     }

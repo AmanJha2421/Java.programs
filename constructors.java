@@ -48,6 +48,11 @@ public class constructors {
         chilled.getId();
         chilled.getColor();
         chilled.getName();
+        drink chilled1 =  new drink();
+        chilled1.getId();
+        chilled1.getColor();
+        chilled1.getName();
+        
     }
     
 }
