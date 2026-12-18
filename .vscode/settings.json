@@ -1,6 +1,7 @@
 {
     "java.project.sourcePaths": [
-        "program"
+        "program",
+        ""
     ],
     "java.project.referencedLibraries": []
 }

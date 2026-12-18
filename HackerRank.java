@@ -20,50 +20,50 @@ public class HackerRank {
     // }
     // return st.substring(index,index+n);
 
-static String getSmallestAndLargest(String st,int n){
-    int temp = st.charAt(0);
-    int index = 0;
-    for(int i=0;i<st.length()-n+1;i++){
-        if(st.charAt(i)<temp){
-            temp = st.charAt(i);
-            index = i;
-        }
-        else if(st.charAt(i)==temp){
-            for(int j=i;j<n+i-1;j++){ 
-                if(st.charAt(j+1)<st.charAt(index+j-i+1)){
-                    temp = st.charAt(i);
-                    index = i;
-                    break;
-                }
-                else if (st.charAt( j + 1) > st.charAt(index + j-i + 1)) {
-                        break;
-                    }
-            }
-        }
-    }
-    // return st.substring(index,index+n);
-    int temp1 = st.charAt(0);
-    int index1 = 0;
-    for(int i=0;i<st.length()-n+1;i++){
-        if(st.charAt(i)>temp1){
-            temp1 = st.charAt(i);
-            index1 = i;
-        }
-        else if(st.charAt(i)==temp1){
-            for(int j=i;j<i+n-1;j++){ 
-                if(st.charAt(j+1)>st.charAt(index1-i+j+1)){
-                    temp1 = st.charAt(i);
-                    index1 = i;
-                    break;
-                }
-                else if (st.charAt( j + 1) < st.charAt(index1-i + j + 1)) {
-                        break;
-                    }
-            }
-        }
-    }
-    return st.substring(index,index+n)+"\n"+st.substring(index1,index1+n);
-}
+// static String getSmallestAndLargest(String st,int n){
+//     int temp = st.charAt(0);
+//     int index = 0;
+//     for(int i=0;i<st.length()-n+1;i++){
+//         if(st.charAt(i)<temp){
+//             temp = st.charAt(i);
+//             index = i;
+//         }
+//         else if(st.charAt(i)==temp){
+//             for(int j=i;j<n+i-1;j++){ 
+//                 if(st.charAt(j+1)<st.charAt(index+j-i+1)){
+//                     temp = st.charAt(i);
+//                     index = i;
+//                     break;
+//                 }
+//                 else if (st.charAt( j + 1) > st.charAt(index + j-i + 1)) {
+//                         break;
+//                     }
+//             }
+//         }
+//     }
+//     // return st.substring(index,index+n);
+//     int temp1 = st.charAt(0);
+//     int index1 = 0;
+//     for(int i=0;i<st.length()-n+1;i++){
+//         if(st.charAt(i)>temp1){
+//             temp1 = st.charAt(i);
+//             index1 = i;
+//         }
+//         else if(st.charAt(i)==temp1){
+//             for(int j=i;j<i+n-1;j++){ 
+//                 if(st.charAt(j+1)>st.charAt(index1-i+j+1)){
+//                     temp1 = st.charAt(i);
+//                     index1 = i;
+//                     break;
+//                 }
+//                 else if (st.charAt( j + 1) < st.charAt(index1-i + j + 1)) {
+//                         break;
+//                     }
+//             }
+//         }
+//     }
+//     return st.substring(index,index+n)+"\n"+st.substring(index1,index1+n);
+// }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -103,8 +103,31 @@ static String getSmallestAndLargest(String st,int n){
         // int end = sc.nextInt();
         // System.out.println(st.substring(start,end));
         
-        String st = sc.next();
-        int n = sc.nextInt();
-        System.out.println(getSmallestAndLargest(st, n));
+        // String st = sc.next();
+        // int n = sc.nextInt();
+        // System.out.println(getSmallestAndLargest(st, n));
+        int t = sc.nextInt();
+        for(int i=0;i<t;i++){
+            try {
+                long x = sc.nextLong();
+                System.out.println(x+" can be fitted in:");
+            if(x>=-128 && x<=127){
+                System.out.println("* byte");
+            }
+            if(x>=-32768 && x<=32767){
+                System.out.println("* short");
+            }
+            if(x>=-Math.pow(2,31) && x<=(Math.pow(2,31)-1)){
+                System.out.println("* int");
+            }
+            if(x>=-Math.pow(2,63) && x<=(Math.pow(2,63)-1)){
+                System.out.println("* long");
+            }
+                
+            } catch (Exception e) {
+                System.out.println(sc.next()+" can't be fitted anywhere.");
+            }
+            
+        }
     }
 }
