@@ -47,4 +47,30 @@ class Solution {
         }
         return output;
     }
+    public int lengthOfLongestSubstring(String s) {
+        int n = s.length();
+        int Final = 1;
+        for(int i=0;i<n;i++){
+            int temp = 1;
+            int li = i;
+            int a = s.charAt(i);
+            for(int j=i+1;j<n;j++){
+                if(a==s.charAt(j)){                     //"mcsokjedowix"
+                    break;
+                }
+                li++;
+                temp++;
+            }
+            for(int k=i+1;k<li;k++){
+                    if(s.charAt(i+1)==s.charAt(k+1)){
+                        temp = temp - li + i+2;
+                        break;
+                    }
+                }
+                if(Final<temp){
+                Final=temp;
+                }
+        }
+        return Final;
+    }
 }
