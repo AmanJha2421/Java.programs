@@ -20,5 +20,12 @@ class hello
 
     // Thread t = new Thread();
     // t.setPriority(15);
+    int[] arr = new int[5];
+    for(int i=0;i<5;i++){
+        arr[i] = sc.nextInt();
+    }
+    for(int e : arr){
+        System.out.println(e);
+    } 
 }
 }
