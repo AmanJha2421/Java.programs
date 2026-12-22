@@ -129,20 +129,42 @@ public class HackerRank {
         //     }
             
         // }
-        String st = sc.next();
-        int n = st.length();
-        int result = 0;
-        for(int i=0;i<n/2;i++){
-            if(st.charAt(i)!=st.charAt(n-1-i)){
-                result++;
-                break;
+        // String st = sc.next();
+        // int n = st.length();
+        // int result = 0;
+        // for(int i=0;i<n/2;i++){
+        //     if(st.charAt(i)!=st.charAt(n-1-i)){
+        //         result++;
+        //         break;
+        //     }
+        // }
+        // if(result==1){
+        //     System.out.println("No");
+        // }
+        // else{
+        //     System.out.println("Yes");
+        // }
+        System.out.println("Enter length");
+        int n = sc.nextInt();
+        System.out.println("enter elements");
+        int[] arr = new int[n];
+        for(int i=0;i<n;i++){
+            arr[i] = sc.nextInt();
+        }
+        int count = 0;
+        for(int i=0;i<n;i++){
+            int sum =arr[i];
+            if(sum<0){
+                count++;
+            }
+            for(int j=i+1;j<n;j++){
+                sum = sum+arr[j];
+                if(sum<0){
+                    count++;
+                    // sum=arr[i];
+                }
             }
         }
-        if(result==1){
-            System.out.println("No");
-        }
-        else{
-            System.out.println("Yes");
-        }
+        System.out.println(count);
     }
 }
