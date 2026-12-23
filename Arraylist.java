@@ -37,6 +37,8 @@ public class Arraylist {
         System.out.println(l3.clone());
         System.out.println(l3.contains("Fatima"));
         l1.set(0,67);
+        l1.addLast(70);
         System.out.println(l1.clone());
+
     }
 }
