@@ -144,27 +144,44 @@ public class HackerRank {
         // else{
         //     System.out.println("Yes");
         // }
-        System.out.println("Enter length");
-        int n = sc.nextInt();
-        System.out.println("enter elements");
-        int[] arr = new int[n];
-        for(int i=0;i<n;i++){
-            arr[i] = sc.nextInt();
-        }
-        int count = 0;
-        for(int i=0;i<n;i++){
-            int sum =arr[i];
-            if(sum<0){
-                count++;
+        // System.out.println("Enter length");
+        // int n = sc.nextInt();
+        // System.out.println("enter elements");
+        // int[] arr = new int[n];
+        // for(int i=0;i<n;i++){
+        //     arr[i] = sc.nextInt();
+        // }
+        // int count = 0;
+        // for(int i=0;i<n;i++){
+        //     int sum =arr[i];
+        //     if(sum<0){
+        //         count++;
+        //     }
+        //     for(int j=i+1;j<n;j++){
+        //         sum = sum+arr[j];
+        //         if(sum<0){
+        //             count++;
+        //             // sum=arr[i];
+        //         }
+        //     }
+        // }
+        // System.out.println(count);
+        int[][] arr1 = new int[6][6];
+        for(int i=0;i<arr1.length;i++){
+            for(int j=0;j<arr1.length;j++){
+                arr1[i][j] = sc.nextInt();
             }
-            for(int j=i+1;j<n;j++){
-                sum = sum+arr[j];
-                if(sum<0){
-                    count++;
-                    // sum=arr[i];
+        }
+        int Final = Integer.MIN_VALUE;
+        for(int i=0;i<arr1.length-2;i++){
+            for(int j=0;j<arr1.length-2;j++){
+                int sum = 0;
+                sum+=arr1[i][j]+arr1[i][j+1]+arr1[i][j+2]+arr1[i+1][j+1]+arr1[i+2][j]+arr1[i+2][j+1]+arr1[i+2][j+2];
+                if(sum>Final){
+                    Final = sum;
                 }
             }
         }
-        System.out.println(count);
+        System.out.println(Final);
     }
 }
