@@ -19,6 +19,14 @@ public class Date_Time {
         System.out.println(cd1.getCalendarType());
         System.out.println(cd1.getTimeZone());
         System.out.println(cd1.getTimeZone().getID());
-
+        System.out.println(cd.getTime());
+        System.out.print(cd.get(Calendar.HOUR)+":");
+        System.out.print(cd.get(Calendar.MINUTE)+":");
+        System.out.println(cd.get(Calendar.SECOND));
+        System.out.print(cd.get(Calendar.DATE)+"/");
+        System.out.print(cd.get(Calendar.MONTH)+"/");
+        System.out.print(cd.get(Calendar.YEAR));
+        System.out.println(TimeZone.getDefault());
+        System.out.println(TimeZone.getAvailableIDs());
     }
 }
