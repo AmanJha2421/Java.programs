@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.ArrayList;
 public class HackerRank {
 
 // static String large(int n,String st){
@@ -166,22 +167,43 @@ public class HackerRank {
         //     }
         // }
         // System.out.println(count);
-        int[][] arr1 = new int[6][6];
-        for(int i=0;i<arr1.length;i++){
-            for(int j=0;j<arr1.length;j++){
-                arr1[i][j] = sc.nextInt();
+        // int[][] arr1 = new int[6][6];
+        // for(int i=0;i<arr1.length;i++){
+        //     for(int j=0;j<arr1.length;j++){
+        //         arr1[i][j] = sc.nextInt();
+        //     }
+        // }
+        // int Final = Integer.MIN_VALUE;
+        // for(int i=0;i<arr1.length-2;i++){
+        //     for(int j=0;j<arr1.length-2;j++){
+        //         int sum = 0;
+        //         sum+=arr1[i][j]+arr1[i][j+1]+arr1[i][j+2]+arr1[i+1][j+1]+arr1[i+2][j]+arr1[i+2][j+1]+arr1[i+2][j+2];
+        //         if(sum>Final){
+        //             Final = sum;
+        //         }
+        //     }
+        // }
+        // System.out.println(Final);
+        ArrayList<ArrayList<Integer>> arr = new ArrayList<>();
+        System.out.print("Enter no. of ArrayLists : ");
+        int n = sc.nextInt();
+        for(int i=0;i<n;i++){
+            arr.add(new ArrayList<>());
+            int t = sc.nextInt();
+            for(int j=0;j<t;j++){
+                arr.get(i).add(sc.nextInt());
             }
         }
-        int Final = Integer.MIN_VALUE;
-        for(int i=0;i<arr1.length-2;i++){
-            for(int j=0;j<arr1.length-2;j++){
-                int sum = 0;
-                sum+=arr1[i][j]+arr1[i][j+1]+arr1[i][j+2]+arr1[i+1][j+1]+arr1[i+2][j]+arr1[i+2][j+1]+arr1[i+2][j+2];
-                if(sum>Final){
-                    Final = sum;
-                }
+        System.out.println(arr);
+        System.out.print("Enter no. of queries : ");
+        int q = sc.nextInt();
+        for(int i=0;i<q;i++){
+            try {
+                System.out.println(arr.get(sc.nextInt()-1).get(sc.nextInt()-1)); 
+            } catch (Exception e) {
+                System.out.println("ERROR!");
             }
         }
-        System.out.println(Final);
+        
     }
 }
