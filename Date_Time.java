@@ -1,5 +1,8 @@
 import java.util.Date;
 import java.util.TimeZone;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Calendar;
 
 public class Date_Time {
@@ -27,6 +30,14 @@ public class Date_Time {
         System.out.print(cd.get(Calendar.MONTH)+"/");
         System.out.print(cd.get(Calendar.YEAR));
         System.out.println(TimeZone.getDefault());
-        System.out.println(TimeZone.getAvailableIDs());
+        // for(int i=0;i<632;i++){
+        // System.out.println(TimeZone.getAvailableIDs()[i]);
+        // }
+        LocalDate D = LocalDate.now();
+        System.out.println(D);
+        LocalTime T = LocalTime.now();
+        System.out.println(T);
+        LocalDateTime DT = LocalDateTime.now();
+        System.out.println(DT);
     }
 }
