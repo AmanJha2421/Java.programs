@@ -1,5 +1,16 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+class hecker<G1,G2>{
+    public void PrintArray(G1[] g1, G2[] g2){
+        for(int i=0;i<g1.length;i++){
+            System.out.println(g1[i]);
+        }
+        for(int i=0;i<g2.length;i++){
+            System.out.println(g2[i]);
+        }
+    }
+    
+}
 public class HackerRank {
 // public static boolean canWin(int leap, int[] game){
 //     boolean result = false;
@@ -262,28 +273,31 @@ public class HackerRank {
         //     System.out.println( (canWin(leap, game)) ? "YES" : "NO" );
         // }
         // sc.close();
-        ArrayList<Integer> ele = new ArrayList<>();
-        int n = sc.nextInt();
-        for(int i=0;i<n;i++){
-            ele.add(sc.nextInt());
-        }
-        int q = sc.nextInt();
-        for(int j=0;j<q;j++){
-            String var = sc.next();
-            sc.nextLine();
-            if(var.equals("Insert")){
-                int index = sc.nextInt();
-                int value = sc.nextInt();
-                ele.add(index,value);
-            }
-            else if(var.equals("Delete")){
-                int ind = sc.nextInt();
-                ele.remove(ind);
-            }
-        }
-        for(int i=0;i<ele.size();i++){
-            System.out.print(ele.get(i)+" ");
-        }
-        
+        // ArrayList<Integer> ele = new ArrayList<>();
+        // int n = sc.nextInt();
+        // for(int i=0;i<n;i++){
+        //     ele.add(sc.nextInt());
+        // }
+        // int q = sc.nextInt();
+        // for(int j=0;j<q;j++){
+        //     String var = sc.next();
+        //     sc.nextLine();
+        //     if(var.equals("Insert")){
+        //         int index = sc.nextInt();
+        //         int value = sc.nextInt();
+        //         ele.add(index,value);
+        //     }
+        //     else if(var.equals("Delete")){
+        //         int ind = sc.nextInt();
+        //         ele.remove(ind);
+        //     }
+        // }
+        // for(int i=0;i<ele.size();i++){
+        //     System.out.print(ele.get(i)+" ");
+        // }
+        hecker<Integer,String> loop = new hecker<>();
+        Integer[] arr = {1,2,3};
+        String[] arr1 = {"Hello","World"};
+        loop.PrintArray(arr, arr1);
     }
 }
