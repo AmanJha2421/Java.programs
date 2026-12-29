@@ -1,6 +1,51 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 public class HackerRank {
+// public static boolean canWin(int leap, int[] game){
+//     boolean result = false;
+//     ArrayList<Integer> visited = new ArrayList<>();
+//     boolean Notvisit = true;
+//     int n = game.length;
+//     int index = 0;
+//     while(index<n){
+//         if((index+1)>=n || (index+leap)>=n){
+//             result = true;
+//             break;
+//         }
+//         for(int i=0;i<visited.size();i++){
+//             if(visited.get(i)==index){
+//                 Notvisit = false;
+//                 break;
+//             }
+//             else{
+//                 Notvisit = true;
+//             }
+//         }
+//         if(game[index+1]==0 && Notvisit){
+//             visited.add(index);
+//             index+=1;
+//             continue;
+//         }
+//         if(game[index+leap]==0){
+//             index+=leap;
+//             continue;
+//         }
+        
+//             if(index>0 &&game[index-1]==0){
+//             index-=1;
+//             if(game[index+leap]==0){
+//                 index+=leap;
+//             }
+//             continue;
+//         }
+//         else{
+//             break;
+//         }
+        
+        
+// }
+//     return result;
+// }
 
 // static String large(int n,String st){
     // int temp = st.charAt(0);
@@ -184,25 +229,60 @@ public class HackerRank {
         //     }
         // }
         // System.out.println(Final);
-        ArrayList<ArrayList<Integer>> arr = new ArrayList<>();
-        System.out.print("Enter no. of ArrayLists : ");
+        // ArrayList<ArrayList<Integer>> arr = new ArrayList<>();
+        // System.out.print("Enter no. of ArrayLists : ");
+        // int n = sc.nextInt();
+        // for(int i=0;i<n;i++){
+        //     arr.add(new ArrayList<>());
+        //     int t = sc.nextInt();
+        //     for(int j=0;j<t;j++){
+        //         arr.get(i).add(sc.nextInt());
+        //     }
+        // }
+        // System.out.println(arr);
+        // System.out.print("Enter no. of queries : ");
+        // int q = sc.nextInt();
+        // for(int i=0;i<q;i++){
+        //     try {
+        //         System.out.println(arr.get(sc.nextInt()-1).get(sc.nextInt()-1)); 
+        //     } catch (Exception e) {
+        //         System.out.println("ERROR!");
+        //     }
+        // // }
+        // int q = sc.nextInt();
+        // while (q-- > 0) {
+        //     int n = sc.nextInt();
+        //     int leap = sc.nextInt();
+            
+        //     int[] game = new int[n];
+        //     for (int i = 0; i < n; i++) {
+        //         game[i] = sc.nextInt();
+        //     }
+
+        //     System.out.println( (canWin(leap, game)) ? "YES" : "NO" );
+        // }
+        // sc.close();
+        ArrayList<Integer> ele = new ArrayList<>();
         int n = sc.nextInt();
         for(int i=0;i<n;i++){
-            arr.add(new ArrayList<>());
-            int t = sc.nextInt();
-            for(int j=0;j<t;j++){
-                arr.get(i).add(sc.nextInt());
+            ele.add(sc.nextInt());
+        }
+        int q = sc.nextInt();
+        for(int j=0;j<q;j++){
+            String var = sc.next();
+            sc.nextLine();
+            if(var.equals("Insert")){
+                int index = sc.nextInt();
+                int value = sc.nextInt();
+                ele.add(index,value);
+            }
+            else if(var.equals("Delete")){
+                int ind = sc.nextInt();
+                ele.remove(ind);
             }
         }
-        System.out.println(arr);
-        System.out.print("Enter no. of queries : ");
-        int q = sc.nextInt();
-        for(int i=0;i<q;i++){
-            try {
-                System.out.println(arr.get(sc.nextInt()-1).get(sc.nextInt()-1)); 
-            } catch (Exception e) {
-                System.out.println("ERROR!");
-            }
+        for(int i=0;i<ele.size();i++){
+            System.out.print(ele.get(i)+" ");
         }
         
     }
