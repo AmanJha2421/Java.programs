@@ -1,16 +1,17 @@
 import java.util.Scanner;
 import java.util.ArrayList;
-class hecker<G1,G2>{
-    public void PrintArray(G1[] g1, G2[] g2){
-        for(int i=0;i<g1.length;i++){
-            System.out.println(g1[i]);
-        }
-        for(int i=0;i<g2.length;i++){
-            System.out.println(g2[i]);
-        }
-    }
+import java.util.HashSet;
+// class hecker<G1,G2>{
+//     public void PrintArray(G1[] g1, G2[] g2){
+//         for(int i=0;i<g1.length;i++){
+//             System.out.println(g1[i]);
+//         }
+//         for(int i=0;i<g2.length;i++){
+//             System.out.println(g2[i]);
+//         }
+//     }
     
-}
+// }
 public class HackerRank {
 // public static boolean canWin(int leap, int[] game){
 //     boolean result = false;
@@ -295,9 +296,22 @@ public class HackerRank {
         // for(int i=0;i<ele.size();i++){
         //     System.out.print(ele.get(i)+" ");
         // }
-        hecker<Integer,String> loop = new hecker<>();
-        Integer[] arr = {1,2,3};
-        String[] arr1 = {"Hello","World"};
-        loop.PrintArray(arr, arr1);
+        // hecker<Integer,String> loop = new hecker<>();
+        // Integer[] arr = {1,2,3};
+        // String[] arr1 = {"Hello","World"};
+        // loop.PrintArray(arr, arr1);
+        int t = sc.nextInt();
+        String [] pair_left = new String[t];
+        String [] pair_right = new String[t];
+        
+        for (int i = 0; i < t; i++) {
+            pair_left[i] = sc.next();
+            pair_right[i] = sc.next();
+        }
+        HashSet<String> st = new HashSet<>(t);
+        for(int i=0;i<t;i++){
+            st.add(pair_left[i]+" "+pair_right[i]);
+            System.out.println(st.size());
+        }
     }
 }
