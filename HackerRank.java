@@ -10,54 +10,32 @@ import java.util.HashSet;
 //             System.out.println(g2[i]);
 //         }
 //     }
+import java.util.LinkedList;
     
 // }
 public class HackerRank {
-// public static boolean canWin(int leap, int[] game){
-//     boolean result = false;
-//     ArrayList<Integer> visited = new ArrayList<>();
-//     boolean Notvisit = true;
-//     int n = game.length;
-//     int index = 0;
-//     while(index<n){
-//         if((index+1)>=n || (index+leap)>=n){
-//             result = true;
-//             break;
-//         }
-//         for(int i=0;i<visited.size();i++){
-//             if(visited.get(i)==index){
-//                 Notvisit = false;
-//                 break;
-//             }
-//             else{
-//                 Notvisit = true;
-//             }
-//         }
-//         if(game[index+1]==0 && Notvisit){
-//             visited.add(index);
-//             index+=1;
-//             continue;
-//         }
-//         if(game[index+leap]==0){
-//             index+=leap;
-//             continue;
-//         }
-        
-//             if(index>0 &&game[index-1]==0){
-//             index-=1;
-//             if(game[index+leap]==0){
-//                 index+=leap;
-//             }
-//             continue;
-//         }
-//         else{
-//             break;
-//         }
-        
-        
-// }
-//     return result;
-// }
+public static boolean canWin(int leap, int[] game){
+    LinkedList<Integer> toTry = new LinkedList<>();
+    ArrayList<Integer> Visited = new ArrayList<>();
+    boolean result = false;
+    int n = game.length;
+    toTry.add(0);
+    while(!toTry.isEmpty()){
+        int index = toTry.pop();
+        if((index+1)>=n || (index+leap)>=n ){
+            result = true;
+            break;
+        }
+        int[] arr = {index-1,index+leap,index+1};
+        for(int e : arr){
+            if(e>=0 && !Visited.contains(e) && game[e]==0){
+                toTry.push(e);
+            }
+        }
+        Visited.add(index);
+    }
+    return result;
+}
 
 // static String large(int n,String st){
     // int temp = st.charAt(0);
@@ -261,19 +239,19 @@ public class HackerRank {
         //         System.out.println("ERROR!");
         //     }
         // // }
-        // int q = sc.nextInt();
-        // while (q-- > 0) {
-        //     int n = sc.nextInt();
-        //     int leap = sc.nextInt();
+        int q = sc.nextInt();
+        while (q-- > 0) {
+            int n = sc.nextInt();
+            int leap = sc.nextInt();
             
-        //     int[] game = new int[n];
-        //     for (int i = 0; i < n; i++) {
-        //         game[i] = sc.nextInt();
-        //     }
+            int[] game = new int[n];
+            for (int i = 0; i < n; i++) {
+                game[i] = sc.nextInt();
+            }
 
-        //     System.out.println( (canWin(leap, game)) ? "YES" : "NO" );
-        // }
-        // sc.close();
+            System.out.println( (canWin(leap, game)) ? "YES" : "NO" );
+        }
+        sc.close();
         // ArrayList<Integer> ele = new ArrayList<>();
         // int n = sc.nextInt();
         // for(int i=0;i<n;i++){
@@ -300,18 +278,18 @@ public class HackerRank {
         // Integer[] arr = {1,2,3};
         // String[] arr1 = {"Hello","World"};
         // loop.PrintArray(arr, arr1);
-        int t = sc.nextInt();
-        String [] pair_left = new String[t];
-        String [] pair_right = new String[t];
+        // int t = sc.nextInt();
+        // String [] pair_left = new String[t];
+        // String [] pair_right = new String[t];
         
-        for (int i = 0; i < t; i++) {
-            pair_left[i] = sc.next();
-            pair_right[i] = sc.next();
-        }
-        HashSet<String> st = new HashSet<>(t);
-        for(int i=0;i<t;i++){
-            st.add(pair_left[i]+" "+pair_right[i]);
-            System.out.println(st.size());
-        }
+        // for (int i = 0; i < t; i++) {
+        //     pair_left[i] = sc.next();
+        //     pair_right[i] = sc.next();
+        // }
+        // HashSet<String> st = new HashSet<>(t);
+        // for(int i=0;i<t;i++){
+        //     st.add(pair_left[i]+" "+pair_right[i]);
+        //     System.out.println(st.size());
+        // }
     }
 }
