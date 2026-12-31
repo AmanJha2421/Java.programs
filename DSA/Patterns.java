@@ -164,6 +164,86 @@ public class Patterns {
             System.out.println();
         }
     }
+    public static void p16(int n){
+        for(int i=0;i<n;i++){
+            for(int j=1;j<n-i;j++){
+                System.out.print(" ");
+            }
+            char p = 'A';
+            for(char j=0;j<2*i+1;j++){
+                System.out.print(p);
+                if(j<i){
+                    p++;
+                }
+                else{
+                    p--;
+                }
+            }
+            System.out.println();
+        }
+    }
+    public static void p17(int n){
+        for(int i=0;i<n;i++){
+            for(int j=n-i;j<=n;j++){
+                System.out.print((char)('A'+j-1));
+            }
+            System.out.println();
+        }
+    }
+    public static void p18(int n){
+        for(int i=0;i<n/2;i++){
+            for(int j=0;j<(n-2*i)/2;j++){
+                System.out.print("*");
+            }
+            for(int k=0;k<2*i;k++){
+                System.out.print(" ");
+            }
+            for(int l=0;l<(n-2*i)/2;l++){
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        for(int i=0;i<n/2;i++){
+            for(int j=0;j<=i;j++){
+                System.out.print("*");
+            }
+            for(int k=0;k<(n-2*(i+1));k++){
+                System.out.print(" ");
+            }
+            for(int l=0;l<=i;l++){
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+
+    }
+    public static void p19(int n){
+        for(int i=0;i<n/2;i++){
+            for(int j=0;j<=i;j++){
+                System.out.print("*");
+            }
+            for(int k=0;k<(n-2*(i+1));k++){
+                System.out.print(" ");
+            }
+            for(int l=0;l<=i;l++){
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+        for(int i=1;i<n/2;i++){
+            for(int j=0;j<(n-2*i)/2;j++){
+                System.out.print("*");
+            }
+            for(int k=0;k<2*i;k++){
+                System.out.print(" ");
+            }
+            for(int l=0;l<(n-2*i)/2;l++){
+                System.out.print("*");
+            }
+            System.out.println();
+        }
+
+    }
     public static void main(String[] args) {
         // p1(5);
         // p2(5);
@@ -179,6 +259,10 @@ public class Patterns {
         // p12(5);
         // p13(5);
         // p14(5);
-        p15(5);
+        // p15(5);
+        // p16(4);
+        // p17(10);
+        // p18(10);
+        p19(20);
     }
 }
