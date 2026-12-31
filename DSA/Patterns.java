@@ -1,4 +1,5 @@
 package DSA;
+import java.util.*;
 
 public class Patterns {
     public static void p1(int n){
@@ -242,7 +243,48 @@ public class Patterns {
             }
             System.out.println();
         }
-
+    }
+    public static void p20a(int n){
+        for(int i=0;i<n;i++){
+            if(i==0 || i==n-1){
+                for(int j=0;j<n;j++){
+                System.out.print("*  ");
+                }
+            }
+            else{
+                System.out.print("*  ");
+            for(int k=0;k<n-2;k++){
+                System.out.print("   ");
+            }
+            System.out.print("*");
+            }
+            System.out.println();
+        }   
+    }
+    public static void p20b(int n){
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(i==0 || i==n-1 || j==0 || j==n-1){
+                    System.out.print("*  ");
+                }
+                else
+                System.out.print("   ");
+            }
+            System.out.println();
+        }
+    }
+    public static void p21(int n){
+        for(int i=0;i<2*n-1;i++){
+            
+            for(int j=0;j<2*n-1;j++){
+            int top = i;
+            int bottom = 2*n-2-i;
+            int left = j;
+            int right = 2*n-2-j;
+            System.out.print(n-Math.min(Math.min(top, bottom),Math.min(left, right)));
+            }
+            System.out.println();
+        }
     }
     public static void main(String[] args) {
         // p1(5);
@@ -263,6 +305,9 @@ public class Patterns {
         // p16(4);
         // p17(10);
         // p18(10);
-        p19(20);
+        // p19(20);
+        // p20a(10);
+        // p20b(5);
+        p21(4);
     }
 }
