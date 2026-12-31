@@ -14,28 +14,51 @@ import java.util.LinkedList;
     
 // }
 public class HackerRank {
-public static boolean canWin(int leap, int[] game){
-    LinkedList<Integer> toTry = new LinkedList<>();
-    ArrayList<Integer> Visited = new ArrayList<>();
-    boolean result = false;
-    int n = game.length;
-    toTry.add(0);
-    while(!toTry.isEmpty()){
-        int index = toTry.pop();
-        if((index+1)>=n || (index+leap)>=n ){
-            result = true;
-            break;
+    static boolean isAnagram(String a, String b) {
+        String st1 = a.toLowerCase();
+        String st2 = b.toLowerCase();
+        LinkedList<Integer> l1 = new LinkedList<>();
+        LinkedList<Integer> l2 = new LinkedList<>();
+        if(st1.length()!=st2.length()){return false;}
+        for(int i=0;i<st1.length();i++){
+            l1.add((int)st1.charAt(i));
         }
-        int[] arr = {index-1,index+leap,index+1};
-        for(int e : arr){
-            if(e>=0 && !Visited.contains(e) && game[e]==0){
-                toTry.push(e);
-            }
+        for(int j=0;j<st2.length();j++){
+            l2.add((int)st2.charAt(j));
         }
-        Visited.add(index);
+        while(!l1.isEmpty() || !l2.isEmpty()){
+        if(l1.contains(l2.element())){
+            l1.remove(Integer.valueOf(l2.element()));
+            l2.removeFirst();
+        }
+        else{
+            return false;
+        }
     }
-    return result;
-}
+        return true;
+    }
+// public static boolean canWin(int leap, int[] game){
+//     LinkedList<Integer> toTry = new LinkedList<>();
+//     ArrayList<Integer> Visited = new ArrayList<>();
+//     boolean result = false;
+//     int n = game.length;
+//     toTry.add(0);
+//     while(!toTry.isEmpty()){
+//         int index = toTry.pop();
+//         if((index+1)>=n || (index+leap)>=n ){
+//             result = true;
+//             break;
+//         }
+//         int[] arr = {index-1,index+leap,index+1};
+//         for(int e : arr){
+//             if(e>=0 && !Visited.contains(e) && game[e]==0){
+//                 toTry.push(e);
+//             }
+//         }
+//         Visited.add(index);
+//     }
+//     return result;
+// }
 
 // static String large(int n,String st){
     // int temp = st.charAt(0);
@@ -239,19 +262,19 @@ public static boolean canWin(int leap, int[] game){
         //         System.out.println("ERROR!");
         //     }
         // // }
-        int q = sc.nextInt();
-        while (q-- > 0) {
-            int n = sc.nextInt();
-            int leap = sc.nextInt();
+        // int q = sc.nextInt();
+        // while (q-- > 0) {
+        //     int n = sc.nextInt();
+        //     int leap = sc.nextInt();
             
-            int[] game = new int[n];
-            for (int i = 0; i < n; i++) {
-                game[i] = sc.nextInt();
-            }
+        //     int[] game = new int[n];
+        //     for (int i = 0; i < n; i++) {
+        //         game[i] = sc.nextInt();
+        //     }
 
-            System.out.println( (canWin(leap, game)) ? "YES" : "NO" );
-        }
-        sc.close();
+        //     System.out.println( (canWin(leap, game)) ? "YES" : "NO" );
+        // }
+        // sc.close();
         // ArrayList<Integer> ele = new ArrayList<>();
         // int n = sc.nextInt();
         // for(int i=0;i<n;i++){
@@ -291,5 +314,10 @@ public static boolean canWin(int leap, int[] game){
         //     st.add(pair_left[i]+" "+pair_right[i]);
         //     System.out.println(st.size());
         // }
+        if(isAnagram(sc.nextLine(),sc.nextLine())){
+            System.out.println("Anagram");
+        }
+        else{System.out.println("Not Anagram");}
+
     }
 }
