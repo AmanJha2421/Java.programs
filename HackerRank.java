@@ -26,8 +26,8 @@ public class HackerRank {
         for(int j=0;j<st2.length();j++){
             l2.add((int)st2.charAt(j));
         }
-        while(!l1.isEmpty() || !l2.isEmpty()){
-        if(l1.contains(l2.element())){
+        while(!l1.isEmpty()&&!l2.isEmpty()){
+        if(l1.contains(l2.element()) && st1.length()==st2.length()){
             l1.remove(Integer.valueOf(l2.element()));
             l2.removeFirst();
         }
