@@ -7,6 +7,7 @@ public class Hashset {
         h1.add(34);
         h1.add(19);
         h1.add(19);
+        System.out.println(h1.add(18));
         System.out.println(h1.hashCode());
         System.out.println(h1);
     }
