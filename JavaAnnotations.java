@@ -12,7 +12,7 @@ class ano extends testing{
     }
     // Deprecated annotation?\
     @Deprecated
-    public static  int sum(int a,int b){
+    public int sum(int a,int b){
         return a+b;
     }
 }
@@ -22,6 +22,6 @@ public class JavaAnnotations {
     @SuppressWarnings("deprecation")
     public static void main(String[] args) {
         ano a = new ano();
-        ano.sum(1,2);
+        a.sum(1,2);
     }
 }
